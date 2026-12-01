@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Zafiro.MegaDrive.Debug.Core/Zafiro.MegaDrive.Debug.Core.csproj" />
+    <Project Path="src/Zafiro.MegaDrive.Debug.Emulator/Zafiro.MegaDrive.Debug.Emulator.csproj" />
+    <Project Path="src/Zafiro.MegaDrive.Debug.Mcp/Zafiro.MegaDrive.Debug.Mcp.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Zafiro.MegaDrive.Debug.Tests/Zafiro.MegaDrive.Debug.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <IsPackable>true</IsPackable>
+    <PackageId>Zafiro.MegaDrive.Debug.Core</PackageId>
+    <Description>Data model shared by the Zafiro.MegaDrive.Debug.Mcp Sega Mega Drive / Genesis debugger: 68000 and Z80 registers, VDP/PSG/YM2612 state, bus accesses, observations, plus PNG and WAV encoders.</Description>
+    <PackageTags>sega;mega-drive;megadrive;genesis;68000;z80;debugger;emulator</PackageTags>
+    <Authors>SuperJMN</Authors>
+    <Company>José Manuel Nieto (@SuperJMN)</Company>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageRequireLicenseAcceptance>false</PackageRequireLicenseAcceptance>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <RepositoryUrl>https://github.com/SuperJMN/Zafiro.MegaDrive.Debug</RepositoryUrl>
+    <PackageProjectUrl>https://github.com/SuperJMN/Zafiro.MegaDrive.Debug</PackageProjectUrl>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="../../README.md" Pack="true" PackagePath="" />
+  </ItemGroup>
+</Project>

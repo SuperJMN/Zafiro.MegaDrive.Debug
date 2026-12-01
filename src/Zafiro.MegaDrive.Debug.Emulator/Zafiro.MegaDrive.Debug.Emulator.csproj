@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <IsPackable>true</IsPackable>
+    <PackageId>Zafiro.MegaDrive.Debug.Emulator</PackageId>
+    <Description>Fully managed, headless Sega Mega Drive / Genesis emulator and debug session behind Zafiro.MegaDrive.Debug.Mcp: Motorola 68000, Z80, VDP, SN76489 PSG and YM2612 FM/DAC, with ROM loading, frame and instruction stepping, programmed input, memory/VDP/audio inspection, screen and WAV capture, breakpoints, watchpoints and write traces.</Description>
+    <PackageTags>sega;mega-drive;megadrive;genesis;68000;z80;ym2612;emulator;debugger;headless;testing</PackageTags>
+    <Authors>SuperJMN</Authors>
+    <Company>José Manuel Nieto (@SuperJMN)</Company>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageRequireLicenseAcceptance>false</PackageRequireLicenseAcceptance>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <RepositoryUrl>https://github.com/SuperJMN/Zafiro.MegaDrive.Debug</RepositoryUrl>
+    <PackageProjectUrl>https://github.com/SuperJMN/Zafiro.MegaDrive.Debug</PackageProjectUrl>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Zafiro.MegaDrive.Debug.Core/Zafiro.MegaDrive.Debug.Core.csproj" />
+    <Compile Update="Vendor/**/*.cs">
+      <Nullable>enable</Nullable>
+      <NoWarn>$(NoWarn);CS0168;CS0219;CS0414;CS0649;CS8600;CS8601;CS8602;CS8603;CS8604;CS8618;CS8625</NoWarn>
+    </Compile>
+    <None Include="../../README.md" Pack="true" PackagePath="" />
+    <None Include="../../THIRD-PARTY-NOTICES.md" Pack="true" PackagePath="" />
+    <None Include="Vendor/MdSharp/LICENSE.txt" Pack="true" PackagePath="MDSHARP-LICENSE.txt" />
+  </ItemGroup>
+</Project>

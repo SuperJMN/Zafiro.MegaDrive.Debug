@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>Zafiro.MegaDrive.Debug.Mcp</AssemblyName>
+    <PackAsTool>true</PackAsTool>
+    <ToolCommandName>zafiro-megadrive-debug-mcp</ToolCommandName>
+    <PackageId>Zafiro.MegaDrive.Debug.Mcp</PackageId>
+    <Title>Zafiro.MegaDrive.Debug.Mcp</Title>
+    <Description>Fully managed, cross-platform MCP server for debugging Sega Mega Drive / Genesis ROMs: Motorola 68000 and Z80 stepping, conditional breakpoints, watchpoints, VDP graphics, correlated observation and YM2612/PSG WAV audio over the Model Context Protocol.</Description>
+    <Authors>SuperJMN</Authors>
+    <Company>José Manuel Nieto (@SuperJMN)</Company>
+    <Product>Zafiro.MegaDrive.Debug.Mcp</Product>
+    <PackageTags>mcp;model-context-protocol;sega;mega-drive;megadrive;genesis;debugger;emulator;ai</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageRequireLicenseAcceptance>false</PackageRequireLicenseAcceptance>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <RepositoryUrl>https://github.com/SuperJMN/Zafiro.MegaDrive.Debug</RepositoryUrl>
+    <PackageProjectUrl>https://github.com/SuperJMN/Zafiro.MegaDrive.Debug</PackageProjectUrl>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Zafiro.MegaDrive.Debug.Emulator/Zafiro.MegaDrive.Debug.Emulator.csproj" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.9" />
+    <PackageReference Include="ModelContextProtocol" Version="1.4.0" />
+    <None Include="../../README.md" Pack="true" PackagePath="" />
+    <None Include="../../THIRD-PARTY-NOTICES.md" Pack="true" PackagePath="" />
+    <None Include="../Zafiro.MegaDrive.Debug.Emulator/Vendor/MdSharp/LICENSE.txt" Pack="true" PackagePath="MDSHARP-LICENSE.txt" />
+  </ItemGroup>
+</Project>
