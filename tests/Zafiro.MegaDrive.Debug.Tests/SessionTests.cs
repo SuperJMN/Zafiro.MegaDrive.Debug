@@ -32,6 +32,34 @@ public sealed class SessionTests
     }
 
     [Fact]
+    public void Deinterleaves_smd_format_roms_with_512_byte_header()
+    {
+        var raw = TestRom.DisplayAndSound("U");
+        // Interleave into a standard 512-byte SMD-headed image (16 KiB blocks, odd bytes first, even bytes second).
+        var smd = new byte[0x200 + raw.Length];
+        smd[0] = (byte)(raw.Length / 0x4000);
+        smd[1] = 0x03;
+        smd[8] = 0xAA;
+        smd[9] = 0xBB;
+        smd[10] = 0x06;
+        for (int block = 0; block < raw.Length; block += 0x4000)
+        {
+            for (int i = 0; i < 0x2000; i++)
+            {
+                smd[0x200 + block + i] = raw[block + (i * 2) + 1];
+                smd[0x200 + block + 0x2000 + i] = raw[block + (i * 2)];
+            }
+        }
+
+        var session = new MegaDriveDebugSession { RunTimeLimit = null };
+        var state = session.LoadRomBytes(smd, "auto");
+        Assert.Contains("ZAFIRO SYNTHETIC TEST ROM", state.Title);
+        Assert.Equal(TestRom.CodeStart, state.Cpu!.PC);
+        session.RunFrame(1);
+        Assert.True(session.ReadMemory(TestRom.CounterAddr, 1, "m68k").Bytes[0] > 0);
+    }
+
+    [Fact]
     public void Breakpoints_step_over_step_out_and_conditions_work()
     {
         var session = Loaded();

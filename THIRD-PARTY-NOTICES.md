@@ -18,6 +18,7 @@ Adaptations:
 - Report `CurrentZ80Pc` (instead of `0`) on Z80-originated `AudioObserver` events and expose optional zero-overhead Z80 memory read/write observers and VDP VRAM/CRAM/VSRAM write observers.
 - Allow disabling M68k loop fast-paths while breakpoints, watchpoints, conditions or traces are active, and support resumable mid-frame single-instruction stepping.
 - Expose side-effect-free debugger read/write helpers for Work RAM, Z80 RAM, VRAM, CRAM, VSRAM and VDP registers, plus per-channel audio muting on YM2612 and PSG.
+- Fix SMD ROM detection (`0xAA 0xBB` header magic and interleaved `SEGA` signature) and strip uninterleaved 512-byte copier headers.
 
 ## Zafiro.MasterSystem.Debug / Zafiro.Nes.Debug
 

@@ -340,6 +340,12 @@ public sealed class CartridgeImage
             return DeinterleaveSmd(bytes);
         }
 
+        // Uninterleaved ROM with a 512-byte copier header (e.g. "SEGA" at 0x200 + 0x100).
+        if (bytes.Length >= 0x4200 && (bytes.Length - 0x200) % 0x4000 == 0 && HasContiguousSegaHeader(bytes, 0x300))
+        {
+            return bytes[0x200..];
+        }
+
         return bytes;
     }
 
@@ -551,16 +557,27 @@ public sealed class CartridgeImage
             return false;
         }
 
-        int headerOffset = 0x200 + 0x100;
-        if (headerOffset + 4 >= bytes.Length)
+        // Standard Super Magic Drive 512-byte header magic (0xAA 0xBB at offset 8).
+        if (bytes[8] == 0xAA && bytes[9] == 0xBB)
         {
-            return false;
+            return true;
         }
 
-        return bytes[headerOffset] == (byte)'S'
-            && bytes[headerOffset + 1] == (byte)'E'
-            && bytes[headerOffset + 2] == (byte)'G'
-            && bytes[headerOffset + 3] == (byte)'A';
+        // Interleaved "SEGA" at deinterleaved offset 0x100: even bytes ('S','G') live at 0x2280..0x2281
+        // and odd bytes ('E','A') live at 0x0280..0x0281 inside the first 16 KiB block after the 512-byte header.
+        return bytes[0x2280] == (byte)'S'
+            && bytes[0x0280] == (byte)'E'
+            && bytes[0x2281] == (byte)'G'
+            && bytes[0x0281] == (byte)'A';
+    }
+
+    private static bool HasContiguousSegaHeader(byte[] bytes, int offset)
+    {
+        return offset + 4 <= bytes.Length
+            && bytes[offset] == (byte)'S'
+            && bytes[offset + 1] == (byte)'E'
+            && bytes[offset + 2] == (byte)'G'
+            && bytes[offset + 3] == (byte)'A';
     }
 
     private static byte[] DeinterleaveSmd(byte[] bytes)
