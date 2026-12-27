@@ -4,6 +4,44 @@ namespace Zafiro.MegaDrive.Debug.Tests;
 
 public sealed class HardwareTests
 {
+    [Theory]
+    [InlineData(256)]
+    [InlineData(320)]
+    public void Screen_and_region_keep_both_edges_of_the_active_picture(int width)
+    {
+        var session = new MegaDriveDebugSession { RunTimeLimit = null };
+        session.LoadRomBytes(TestRom.DisplayAndSound(), "ntsc");
+        session.RunFrame(2);
+        var machine = session.CurrentMachine!;
+        var vdp = machine.Core.Vdp;
+        vdp.WriteControlPort((ushort)(width == 256 ? 0x8C00 : 0x8C81));
+        vdp.WriteControlPort(0x8230); // plane A at C000
+        vdp.WriteControlPort(0x9001); // 64 columns
+        vdp.WriteControlPort(0xC004);
+        vdp.WriteControlPort(0);
+        vdp.WriteDataPort(0x000E); // red
+        vdp.WriteDataPort(0x0E00); // blue
+        // Tile 1 puts red at the very left and blue at the very right, over green.
+        vdp.WriteControlPort(0x4020);
+        vdp.WriteControlPort(0);
+        vdp.WriteDataPort(0x2000);
+        vdp.WriteDataPort(0x0003);
+        foreach (int column in new[] { 0, width / 8 - 1 })
+        {
+            vdp.WriteControlPort((ushort)(0x4000 + 2 * column));
+            vdp.WriteControlPort(3);
+            vdp.WriteDataPort(1);
+        }
+        session.RunFrame(2);
+
+        var picture = machine.CaptureScreenRgb();
+        Assert.Equal(width, picture.Width);
+        Assert.Equal(new byte[] { 255, 0, 0 }, picture.Rgb[..3]);
+        Assert.Equal(new byte[] { 0, 0, 255 }, picture.Rgb[(3 * width - 3)..(3 * width)]);
+        Assert.Equal(0xFF0000u, Assert.Single(session.ReadScreenRegion(0, 0, 1, 1)));
+        Assert.Equal(0x0000FFu, Assert.Single(session.ReadScreenRegion(width - 1, 0, 1, 1)));
+    }
+
     [Fact]
     public void Vdp_screen_palette_tileset_and_tilemap_render_valid_pngs()
     {

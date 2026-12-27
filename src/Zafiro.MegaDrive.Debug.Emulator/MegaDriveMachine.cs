@@ -160,10 +160,11 @@ public sealed class MegaDriveMachine
             return (full, Vdp.ScreenWidth, Vdp.ScreenHeight);
 
         int w = Math.Min(state.Width, Vdp.ScreenWidth);
+        int left = (Vdp.ScreenWidth - w) / 2;
         int h = Math.Min(state.Height, Vdp.ScreenHeight);
         var cropped = new byte[w * h * 3];
         for (var y = 0; y < h; y++)
-            Array.Copy(full, y * Vdp.ScreenWidth * 3, cropped, y * w * 3, w * 3);
+            Array.Copy(full, (y * Vdp.ScreenWidth + left) * 3, cropped, y * w * 3, w * 3);
         return (cropped, w, h);
     }
 
